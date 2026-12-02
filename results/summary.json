@@ -1,0 +1,17 @@
+{
+  "project": "adaptive-phishing-detection-research",
+  "headline": "A research proposal, with no experiments run yet, to test whether continual learning combined with adversarial training keeps machine-learning phishing classifiers working under both natural drift and attacker-driven evasion on time-split real-world data.",
+  "metrics": [
+    {"label": "Experiments run", "value": "0"},
+    {"label": "Research objectives", "value": "5"},
+    {"label": "Testable hypotheses", "value": "2"},
+    {"label": "Risks identified", "value": "5"},
+    {"label": "Planned phases", "value": "5"},
+    {"label": "Hard milestones", "value": "5"},
+    {"label": "Planned weeks", "value": "22"},
+    {"label": "Phishing data sources", "value": "3"},
+    {"label": "Continual-learning methods", "value": "3"},
+    {"label": "Baseline classifiers", "value": "3"}
+  ],
+  "charts": []
+}
