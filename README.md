@@ -4,7 +4,26 @@
 
 This is a **research proposal**. No experiments have been run, so there are no results here. It was framed for the DSIT future-mapping consultation on AI in cyber defence.
 
-Page: https://itsashutoshpsingh.github.io/adaptive-phishing-detection-research/
+**Live page:** https://itsashutoshpsingh.github.io/portfolio/live/adaptive-phishing-detection-research/
+
+![Animated walkthrough of the live page](media/demo.webp)
+
+## How it works
+
+```mermaid
+flowchart LR
+  C["Chronological<br/>phishing corpus"] --> S["Time-based split"]
+  S --> CL["Continual learning<br/>EWC, LwF, replay"]
+  CL --> AR["Adversarial<br/>robustness tests"]
+  AR --> EV["Evaluate<br/>each period"]
+  EV -->|next period| CL
+  EV --> DT["Deployment template"]
+```
+
+## Screenshots
+
+<p><img src="media/desktop.png" alt="Desktop view" width="70%"> <img src="media/phone.png" alt="Phone view" width="24%"></p>
+
 
 ## The question
 
