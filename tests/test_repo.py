@@ -15,6 +15,8 @@ CITED_SOURCES = {
     "https://arxiv.org/abs/2509.01791",
     "https://arxiv.org/abs/2407.20361",
 }
+# The page's own address (canonical link and preview image) is not a third party.
+OWN_SITE = "https://itsashutoshpsingh.github.io/portfolio/"
 
 
 class SummaryJson(unittest.TestCase):
@@ -34,14 +36,14 @@ class SummaryJson(unittest.TestCase):
 
 class Page(unittest.TestCase):
     def test_only_cited_external_urls(self):
-        urls = set(re.findall(r"""(?:https?:)?//[^\s"'<>)]+""", PAGE))
+        urls = {u for u in re.findall(r"""(?:https?:)?//[^\s"'<>)]+""", PAGE) if not u.startswith(OWN_SITE)}
         # Inline SVG needs no xmlns, so any other URL (CDN, font, tracker) is a failure.
         self.assertEqual(urls - CITED_SOURCES, set())
         self.assertEqual(CITED_SOURCES - urls, set(), "every cited source should be linked")
 
     def test_no_external_resources(self):
         for attr in re.findall(r"""\b(?:src|href)\s*=\s*["']([^"']+)""", PAGE):
-            if attr.startswith(("http:", "https:", "//")):
+            if attr.startswith(("http:", "https:", "//")) and not attr.startswith(OWN_SITE):
                 self.assertIn(attr, CITED_SOURCES)
         self.assertNotRegex(PAGE, r"<script\b")
         self.assertNotRegex(PAGE, r"@import")
